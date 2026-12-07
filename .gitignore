@@ -1,0 +1,18 @@
+# Build output (rebuilt from the code)
+ios/build/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# The app file is published on the Releases page, not stored in the code
+*.apk
+
+# Local tools / duplicates
+.claude/
+upload-to-netlify/

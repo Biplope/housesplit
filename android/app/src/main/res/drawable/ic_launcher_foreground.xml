@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The HouseSplit house (same as icon.svg), sized for Android's adaptive icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+    <group android:scaleX="0.62" android:scaleY="0.62" android:pivotX="256" android:pivotY="256">
+        <path android:fillColor="#FFFFFF" android:pathData="M256,96 L96,224 L136,224 L136,400 L376,400 L376,224 L416,224 Z" />
+        <path android:strokeColor="#0F766E" android:strokeWidth="28" android:strokeLineCap="round"
+            android:pathData="M256,232 L256,368 M200,300 L312,300" />
+    </group>
+</vector>
