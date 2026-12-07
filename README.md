@@ -8,7 +8,6 @@ Split groceries, Ubers, rent and bills with the people you live with.
 On the phone, tap the file, allow installing from that app when asked, then tap **Install**.
 Google Play Protect may warn about an unknown app — tap **More details → Install anyway**.
 
-**iPhone:** not on the App Store yet; it can be installed from a Mac with Xcode (see `ios/`).
 
 ## What it does
 - Accounts with @usernames, so friends can find each other
@@ -19,8 +18,7 @@ Google Play Protect may warn about an unknown app — tap **More details → Ins
 - Spending charts by day, month and year
 
 ## Code
-- `index.html` — the whole app (plain JavaScript), shared by Android, iPhone and web
+- `index.html` — the whole app (plain JavaScript), shared by the Android app and the web version
 - `android/` — Android app (Kotlin + WebView, ML Kit text recognition)
-- `ios/` — iPhone app (SwiftUI + WKWebView, Apple Vision text recognition)
 - `supabase-accounts.sql` — database tables and access rules
 - `SETUP.md` — setup and build steps

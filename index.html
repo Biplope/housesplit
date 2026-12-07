@@ -252,8 +252,8 @@ let state = { currency:'£', profiles:{}, friendIds:[], groups:[], entries:[] };
 let loaded = false, syncError = '';
 const S = { tab:'groups', stack:[], filter:'all', showFilter:false, auth:'welcome', authError:'' };
 const cur = () => S.stack[S.stack.length - 1];
-// The iPhone app (WKWebView) and the Android app (WebView bridge) both offer share / export / receipt scanning.
-const native = window.webkit?.messageHandlers?.native || (window.AndroidBridge && { postMessage: m => window.AndroidBridge.postMessage(JSON.stringify(m)) });
+// The Android app adds share / export / receipt scanning through its bridge; the website works without it.
+const native = window.AndroidBridge && { postMessage: m => window.AndroidBridge.postMessage(JSON.stringify(m)) };
 
 // ---- Small helpers --------------------------------------------------------
 const uid = (n = 10) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
@@ -858,7 +858,7 @@ function toReceipt() {
   open_('receipt', { form: { desc:f.desc, group:f.group, paidBy:f.paidBy, items:[{ name:'', amount:f.amount, splitWith:[...f.splitWith] }] } });
 }
 // ---- Receipt scanning ---------------------------------------------------------
-// The iPhone app reads the photo (Apple's on-device text recognition) and sends back every piece of text with its
+// The Android app reads the photo (Google's on-device text recognition) and sends back every piece of text with its
 // position. Here we rebuild the printed lines, then pick out the shop, the items with prices, discounts and the total.
 function receiptLines(words) {
   const rows = [];
@@ -947,7 +947,7 @@ function spendBuckets(range, list) {
 }
 
 function scanReceipt(how = 'camera') {
-  if (!native) return alert('Scanning receipts works in the HouseSplit phone app. Here you can type the items in.');
+  if (!native) return alert('Scanning receipts works in the HouseSplit Android app. Here you can type the items in.');
   syncForm(); native.postMessage({ scan: how });
 }
 window.receiptScanning = () => { const s = cur(); if (s?.name === 'receipt') { s.scanning = true; render(); } };
