@@ -13,6 +13,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -71,12 +72,13 @@ class MainActivity : ComponentActivity() {
             }
             addJavascriptInterface(Bridge(), "AndroidBridge")
         }
-        setContentView(web)
-
-        // Keep the page clear of the status bar, navigation bar and keyboard.
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+        // The page sits inside a dark container that is padded clear of the status bar, notch / camera cut-out,
+        // navigation bar and keyboard (a WebView ignores padding on itself, so the container takes it).
+        val root = FrameLayout(this).apply { setBackgroundColor(0xFF1E1F22.toInt()); addView(web) }
+        setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val safe = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
+            v.setPadding(safe.left, safe.top, safe.right, safe.bottom)
             WindowInsetsCompat.CONSUMED
         }
 

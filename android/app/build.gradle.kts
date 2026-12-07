@@ -10,8 +10,8 @@ android {
         applicationId = "app.housesplit"
         minSdk = 28 // Android 9 and newer
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // Real Android phones use ARM chips; leaving out the PC-chip copies halves the download.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
